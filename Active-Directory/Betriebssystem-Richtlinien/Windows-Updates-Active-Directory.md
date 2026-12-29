@@ -1,6 +1,6 @@
 # Windows Update-Richtlinien über Active Directory konfigurieren
 
-`Anleitung verfasst am 25.6.2025`
+`Anleitung verfasst am 25.6.2025, zuletzt bearbeitet am 29.12.2026`
 
 `Windows-Server - Active Directory`
 
@@ -55,8 +55,15 @@
 - GPO: `Computerkonfiguration > Administrative Vorlagen > Windows-Komponenten > Windows Update > Endbenutzeroberfläche verwalten`
 - Richtlinien:
 	- `Automatischen Neustart nach Updates während der Nutzungszeit deaktivieren` -> Aktiviert
-	- Wert: z.B. `08:00`
-	- Wert: z.B. `18:00`
+	- Wert: z.B. `07:00`
+	- Wert: z.B. `19:00`
+
+
+### Zugriff auf Feature "Updates aussetzen" entfernen (Endbenutzeroberfläche)
+- GPO: `Computerkonfiguration > Administrative Vorlagen > Windows-Komponenten > Windows Update > Endbenutzeroberfläche verwalten`
+- Richtlinien:
+	- `Zugriff auf Feature "Updates aussetzen" entfernen` -> Aktiviert
+- Verhindert, dass Nutzer Updates verschieben können.
 
 
 ### Automatische Updates sofort installieren (Legacy Richtlinien)
@@ -77,12 +84,37 @@
 	- `Empfohlene Updates über automatische Updates aktivieren` -> Aktiviert
 
 
-### OPTIONAL: Suchhäufigkeit für automatische Updates (vom Windows Server Service angebotene Updates verwalten)
-- GPO: `Computerkonfiguration > Administrative Vorlagen > Windows-Komponenten > Windows Update > vom Windows Server Service angebotene Updates verwalten`
+------------------------------------------------------------------------------------------------
+
+
+# Übermittlungsoptimierung
+- Die Übermittlungsoptimierung ist ein Peer-to-Peer-Mechanismus, der zur Verteilung von Updates und anderen Microsoft Diensten/Inhalten (Store-Apps etc.) zwischen Windows PCs verwendet wird.
+- Somit können Windows PCs anderen PCs Windows-Updates im lokalen Netzerwerk anbieten, was die Belastung der Internetleitung reduzieren soll.
+- Das Feature lohnt sich also besonders, wenn eine langsame Internetleitung vorhanden ist, oder sehr viele Windows PCs sich in einem lokalen Netzerk befinden.
+- Da sich die Funktionen unter Windows-Server anders verhalten, empfiehlt es sich den Standard von `Nur HTTP (0)` für Server und Domain-Controller beizubehalten.
+- Option 2 ist besonders interessant, wenn Clients im Domänennetzwerk als Cache fungieren können, aber nicht in öffentlichen/privaten Netzwerken.
+
+
+### Übermittlungsoptimierung einstellen
+- GPO: `Computerkonfiguration > Richtlinien > Administrative Vorlagen > Windows-Komponenten > Übermittlungsoptimierung`
 - Richtlinien:
-	- `Suchhäufigkeit für automatische Updates` -> Aktiviert
-	- Wert z.B. `22`
+	- `Downloadmodus` -> Aktiviert
+	- Wert z.B. `LAN (1)`: Nur PCs im lokalen (NAT)-Netzwerk können als Cache fungieren
+	- oder z.B. `Gruppe (2)`: Nur PCs die der gleichen Domäne angehören, können als Cache fungieren
+    - `Nur HTTP (0)`: Win-Updates etc. nur von Microsoft Servern herunterladen (empfohlen für Win-Server)
 
 
 ------------------------------------------------------------------------------------------------
 
+
+### OPTIONAL: Versionsnummer festlegen (z.B. 26H2) - erfordert regelmäßige Überprüfung & Aktualisierung auf neuerer Versionen
+- GPO: `Computerkonfiguration > Administrative Vorlagen > Windows-Komponenten > Windows Update > vom Windows Update angebotene Updates verwalten`
+- Richtlinien:
+	- `Zielversion des Funktionsupdates auswählen` -> Aktiviert
+	- Wert z.B. `Windows 11`
+	- Zielversion für Funktionsupdates: `26H2` (Versionsnummer, KEINE Buildnummer)
+
+- [learn.microsoft.com - Windows versions](https://learn.microsoft.com/en-us/windows/release-health/supported-versions-windows-client)
+
+
+------------------------------------------------------------------------------------------------
