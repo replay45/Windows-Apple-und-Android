@@ -117,4 +117,14 @@
 - [learn.microsoft.com - Windows versions](https://learn.microsoft.com/en-us/windows/release-health/supported-versions-windows-client)
 
 
+### Versionsnummer/Buildnummer überprüfen
+- Lokal auf einem Client
+    - Suche öffnen `Winver` eingeben und mit Enter öffnen.
+    - Hier kann dann die Versionsnummer/Buildnummer überprüft werden.
+
+- Active Directory
+    - Auf dem Domain Controller im “ActiveDirectory Benutzer- und Computer” zu den Computerverknüpfungen navigieren.
+    - Unter Eigenschaften der einzelnen Computerverknüpfungen kann man unter "Betriebssystem" die Buildnummer einsehen.
+
+
 ------------------------------------------------------------------------------------------------
