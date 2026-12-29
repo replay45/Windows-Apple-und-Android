@@ -107,12 +107,12 @@
 ------------------------------------------------------------------------------------------------
 
 
-### OPTIONAL: Versionsnummer festlegen (z.B. 26H2) - erfordert regelmäßige Überprüfung & Aktualisierung auf neuerer Versionen
+### OPTIONAL: Versionsnummer festlegen - erfordert regelmäßige Überprüfung & Aktualisierung auf neuerer Versionen
 - GPO: `Computerkonfiguration > Administrative Vorlagen > Windows-Komponenten > Windows Update > vom Windows Update angebotene Updates verwalten`
 - Richtlinien:
 	- `Zielversion des Funktionsupdates auswählen` -> Aktiviert
 	- Wert z.B. `Windows 11`
-	- Zielversion für Funktionsupdates: `26H2` (Versionsnummer, KEINE Buildnummer)
+	- Zielversion für Funktionsupdates: z.B. `26H2` (Versionsnummer, KEINE Buildnummer)
 
 - [learn.microsoft.com - Windows versions](https://learn.microsoft.com/en-us/windows/release-health/supported-versions-windows-client)
 
